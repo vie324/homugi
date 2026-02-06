@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>穂麦 - ほむぎ | 飾らない指先が、いちばん美しい。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Zen+Old+Mincho&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wheat: #D4A574;
+      --wheat-light: #E8D4B8;
+      --ivory: #FFFEF7;
+      --sand: #F5EDE0;
+      --earth: #A67C52;
+      --earth-dark: #6B4423;
+      --khaki: #8B8B6B;
+      --text: #4A3F35;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 25px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      mix-blend-mode: difference;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 26px;
+      color: var(--ivory);
+      letter-spacing: 0.15em;
+    }
+
+    .logo-sub {
+      font-size: 12px;
+      color: var(--ivory);
+      opacity: 0.7;
+      letter-spacing: 0.2em;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ivory);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      font-weight: 300;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(180deg, 
+          rgba(107, 68, 35, 0.3) 0%, 
+          rgba(166, 124, 82, 0.2) 50%,
+          rgba(212, 165, 116, 0.1) 100%),
+        linear-gradient(135deg, var(--earth) 0%, var(--wheat) 100%);
+    }
+
+    /* Wheat field effect */
+    .wheat-field {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40vh;
+      overflow: hidden;
+    }
+
+    .wheat-row {
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      right: -5%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wheat-stalk {
+      width: 4px;
+      background: linear-gradient(to top, var(--wheat-light), rgba(255,255,255,0.3));
+      border-radius: 2px;
+      transform-origin: bottom center;
+      animation: wheatSway 3s ease-in-out infinite;
+    }
+
+    .wheat-stalk::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 20px;
+      background: var(--wheat);
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    @keyframes wheatSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 0 50px 15vh;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: var(--ivory);
+      opacity: 0.8;
+      margin-bottom: 20px;
+      animation: slideIn 1s ease-out;
+    }
+
+    .hero-title {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: clamp(70px, 15vw, 180px);
+      color: var(--ivory);
+      letter-spacing: 0.1em;
+      line-height: 1;
+      margin-bottom: 30px;
+      animation: slideIn 1s ease-out 0.2s backwards;
+    }
+
+    .hero-catch {
+      font-size: clamp(18px, 3vw, 28px);
+      color: var(--ivory);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      line-height: 1.8;
+      animation: slideIn 1s ease-out 0.4s backwards;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Two Wheats Section */
+    .two-wheats {
+      padding: 140px 50px;
+      background: var(--ivory);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .two-wheats-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .two-wheats h2 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--earth-dark);
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .two-wheats p {
+      font-size: 15px;
+      line-height: 2.2;
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    .two-wheats-visual {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-card {
+      flex: 1;
+      background: var(--sand);
+      padding: 50px 30px;
+      text-align: center;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      border: 1px solid var(--wheat);
+      border-radius: 2px;
+      opacity: 0.5;
+    }
+
+    .brand-card h3 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 32px;
+      color: var(--earth-dark);
+      margin-bottom: 10px;
+    }
+
+    .brand-card span {
+      font-size: 12px;
+      color: var(--earth);
+      letter-spacing: 0.2em;
+    }
+
+    .brand-plus {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 40px;
+      color: var(--wheat);
+    }
+
+    /* Concept */
+    .concept {
+      background: var(--sand);
+      padding: 120px 50px;
+    }
+
+    .concept-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .concept-label {
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--earth);
+      margin-bottom: 40px;
+    }
+
+    .concept blockquote {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      line-height: 2.2;
+      color: var(--earth-dark);
+      font-style: normal;
+      margin-bottom: 50px;
+    }
+
+    .concept-footer {
+      font-size: 14px;
+      color: var(--earth);
+      letter-spacing: 0.1em;
+    }
+
+    /* Menu */
+    .menu {
+      padding: 120px 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .menu-header h2 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 36px;
+      color: var(--earth-dark);
+      margin-bottom: 15px;
+    }
+
+    .menu-header p {
+      font-size: 14px;
+      color: var(--earth);
+      letter-spacing: 0.1em;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      padding: 35px 40px;
+      background: var(--sand);
+      align-items: center;
+      transition: background 0.3s;
+    }
+
+    .menu-item:hover {
+      background: var(--wheat-light);
+    }
+
+    .menu-item:first-child {
+      border-radius: 4px 4px 0 0;
+    }
+
+    .menu-item:last-child {
+      border-radius: 0 0 4px 4px;
+    }
+
+    .menu-item h3 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 20px;
+      color: var(--earth-dark);
+      margin-bottom: 8px;
+    }
+
+    .menu-item p {
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .menu-item .price {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 22px;
+      color: var(--earth);
+    }
+
+    /* Access */
+    .access {
+      background: var(--earth-dark);
+      padding: 100px 50px;
+      color: var(--ivory);
+    }
+
+    .access-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .access h2 {
+      font-family: 'Zen Old Mincho', serif;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .access-info {
+      font-size: 14px;
+      line-height: 2.2;
+      opacity: 0.9;
+    }
+
+    .access-note {
+      font-size: 13px;
+      color: var(--wheat-light);
+      line-height: 2;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--earth-dark);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 40px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo {
+      font-size: 20px;
+    }
+
+    footer .copy {
+      font-size: 11px;
+      color: var(--ivory);
+      opacity: 0.5;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .two-wheats {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 80px 30px;
+      }
+
+      .access-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 25px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero-content {
+        padding: 0 25px 12vh;
+      }
+
+      .concept, .menu {
+        padding: 80px 25px;
+      }
+
+      .menu-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-wrap">
+      <div class="logo">穂麦</div>
+      <div class="logo-sub">ほむぎ</div>
+    </div>
+    <nav>
+      <a href="#concept">CONCEPT</a>
+      <a href="#menu">MENU</a>
+      <a href="#access">ACCESS</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="wheat-field">
+      <div class="wheat-row">
+        <script>
+          // Generate wheat stalks
+          document.currentScript.parentElement.innerHTML = 
+            Array(60).fill().map((_, i) => 
+              `<div class="wheat-stalk" style="height:${60 + Math.random() * 80}px; animation-delay:${Math.random() * 2}s"></div>`
+            ).join('');
+        </script>
+      </div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">NAIL CARE SALON</p>
+      <h1 class="hero-title">穂麦</h1>
+      <p class="hero-catch">飾らない指先が、<br>いちばん美しい。</p>
+    </div>
+  </section>
+
+  <section class="two-wheats">
+    <div class="two-wheats-text">
+      <h2>紬麦と穂麦、<br>ふたつの麦。</h2>
+      <p>
+        紬麦は、目元の土台を丁寧に紡ぐサロン。<br>
+        穂麦は、指先の土台を健やかに育てるサロン。<br><br>
+        麦が大地に根を張り、風雨に耐え、やがて豊かな穂をつけるように。<br>
+        あなたの美しさも、土台からしっかり整えれば、自然と実を結びます。
+      </p>
+    </div>
+    <div class="two-wheats-visual">
+      <div class="brand-card">
+        <h3>紬麦</h3>
+        <span>目元</span>
+      </div>
+      <div class="brand-plus">+</div>
+      <div class="brand-card">
+        <h3>穂麦</h3>
+        <span>指先</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="concept" id="concept">
+    <div class="concept-inner">
+      <p class="concept-label">CONCEPT</p>
+      <blockquote>
+        飾らない。でも、手を抜かない。<br>
+        派手じゃない。でも、目を引く。<br><br>
+        毎日使う指先だからこそ、<br>
+        土台からしっかり整えれば、<br>
+        自然と美しさが実を結ぶ。<br><br>
+        素爪から、健やかに。<br>
+        それが、穂麦です。
+      </blockquote>
+      <p class="concept-footer">─ 麦のように健やかに、穂のように自然に美しく ─</p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="menu-header">
+      <h2>MENU</h2>
+      <p>素爪を健やかに育てるケアメニュー</p>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div>
+          <h3>素爪ケア</h3>
+          <p>爪の形を整え、甘皮処理、保湿。健やかな土台を作る基本ケア。</p>
+        </div>
+        <div class="price">¥4,600</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>深層保湿ケア</h3>
+          <p>素爪ケアに加え、ハンドパック＆マッサージで指先から潤いを。</p>
+        </div>
+        <div class="price">¥6,800</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>ふたつの麦セット</h3>
+          <p>紬麦との同日施術セット。目元と指先、まとめて整えたい方に。</p>
+        </div>
+        <div class="price">¥12,000</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <h3>サブスクリプション</h3>
+          <p>月2回の定期ケア。継続することで、本来の美しさが育ちます。</p>
+        </div>
+        <div class="price">¥7,700<span style="font-size:12px;opacity:0.7">/月</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <div class="access-inner">
+      <div>
+        <h2>ACCESS</h2>
+        <div class="access-info">
+          〒180-0004<br>
+          東京都武蔵野市吉祥寺本町 1-xx-xx<br>
+          ◯◯ビル 3F<br><br>
+          JR中央線・京王井の頭線<br>
+          「吉祥寺駅」北口より徒歩3分
+        </div>
+      </div>
+      <div>
+        <h2>HOURS</h2>
+        <div class="access-info">
+          10:00 - 20:00<br>
+          不定休<br><br>
+          TEL: 0422-xx-xxxx
+        </div>
+        <div class="access-note">
+          ※ 姉妹店「紬麦」は同ビル2Fにございます
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">穂麦</div>
+    <div class="copy">&copy; 2025 Homugi. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Wheat stalk generation
+    const wheatRow = document.querySelector('.wheat-row');
+    if (wheatRow) {
+      let stalks = '';
+      for (let i = 0; i < 80; i++) {
+        const height = 60 + Math.random() * 100;
+        const delay = Math.random() * 2;
+        stalks += `<div class="wheat-stalk" style="height:${height}px; animation-delay:${delay}s"></div>`;
+      }
+      wheatRow.innerHTML = stalks;
+    }
+  </script>
+</body>
+</html>
